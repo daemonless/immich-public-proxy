@@ -36,8 +36,8 @@ services:
     image: "ghcr.io/daemonless/immich-public-proxy:latest"
     container_name: immich-public-proxy
     environment:
-      - IMMICH_URL=http://your-internal-immich-server:2283  # URL of your (private) Immich instance, e.g. http://immich-server:2283
-      - PUBLIC_BASE_URL=https://your-proxy-url.com  # Public base URL this proxy is served from, no trailing slash (optional - derived from the request hostname if unset)
+      - IMMICH_URL=  # URL of your (private) Immich instance, e.g. http://immich-server:2283
+      - PUBLIC_BASE_URL=  # Public base URL this proxy is served from, no trailing slash (optional - derived from the request hostname if unset)
       - TZ=UTC  # Timezone for the container
       # - IPP_PORT=  # Internal webserver port (default 3000)
     ports:
@@ -55,8 +55,8 @@ Save as `compose.yaml`, then run `podman-compose up -d`.
 # .env
 
 DIRECTOR_PROJECT=immich-public-proxy
-IMMICH_URL=http://your-internal-immich-server:2283
-PUBLIC_BASE_URL=https://your-proxy-url.com
+IMMICH_URL=
+PUBLIC_BASE_URL=
 TZ=UTC
 ```
 
@@ -115,8 +115,8 @@ services:
     network:
       - mode: host
     environment:
-      - IMMICH_URL=http://your-internal-immich-server:2283
-      - PUBLIC_BASE_URL=https://your-proxy-url.com
+      - IMMICH_URL=
+      - PUBLIC_BASE_URL=
       - TZ=UTC
 ```
 
@@ -129,8 +129,8 @@ Open `http://<server>:3000` from another machine (the server's own browser can't
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `IMMICH_URL` | `http://your-internal-immich-server:2283` | URL of your (private) Immich instance, e.g. http://immich-server:2283 |
-| `PUBLIC_BASE_URL` | `https://your-proxy-url.com` | Public base URL this proxy is served from, no trailing slash (optional - derived from the request hostname if unset) |
+| `IMMICH_URL` | `` | URL of your (private) Immich instance, e.g. http://immich-server:2283 |
+| `PUBLIC_BASE_URL` | `` | Public base URL this proxy is served from, no trailing slash (optional - derived from the request hostname if unset) |
 | `TZ` | `UTC` | Timezone for the container |
 | `IPP_PORT` | `` | Internal webserver port (default 3000) |
 
