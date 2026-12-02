@@ -8,19 +8,20 @@
 # Stateless reverse proxy that resolves Immich *public share links* only.
 # Upstream: https://github.com/alangrainger/immich-public-proxy (AGPL-3.0)
 
-ARG BASE_VERSION=15
+ARG BASE_VERSION=15.1
 # Empty = newest upstream release; set a tag (e.g. v3.4.0) to pin
 ARG IPP_VERSION=
 ARG UPSTREAM_URL="https://api.github.com/repos/alangrainger/immich-public-proxy/releases/latest"
 
 # ==========================================================================
-# Stage 1: Builder — compile server + client TypeScript (node22, no native deps)
+# Stage 1: Builder — compile server + client TypeScript (node24, no native deps)
 # ==========================================================================
 FROM ghcr.io/daemonless/base-exec:${BASE_VERSION} AS builder
 ARG IPP_VERSION
 ARG UPSTREAM_URL
 
-RUN pkg update && pkg install -y node22 npm-node22 git-lite && pkg clean -ay
+RUN pkg update && pkg install -y node24 npm-node24 git-lite && \
+    pkg clean -ay && rm -rf /var/cache/pkg/* /var/db/pkg/repos/*
 
 WORKDIR /build
 RUN VERSION="${IPP_VERSION:-$(fetch -qo - "${UPSTREAM_URL}" | jq -r '.tag_name')}" && \
@@ -47,7 +48,7 @@ RUN rm -rf node_modules && \
 # ==========================================================================
 FROM ghcr.io/daemonless/base-exec:${BASE_VERSION}
 ARG FREEBSD_ARCH=amd64
-ARG PACKAGES="node22"
+ARG PACKAGES="node24"
 ARG UPSTREAM_URL
 ARG UPSTREAM_JQ='.tag_name | sub("^v"; "")'
 

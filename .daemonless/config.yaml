@@ -17,4 +17,3 @@ cit:
   # IPP's startup line — none of dbuild's default ready patterns match it,
   # which otherwise costs the full 120s wait every test run.
   ready: "Server started on port"
-  
