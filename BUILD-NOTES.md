@@ -3,14 +3,14 @@
 | | |
 |---|---|
 | **Upstream** | `alangrainger/immich-public-proxy`, latest release at build time (`IPP_VERSION` pins a tag) (AGPL-3.0) |
-| **Runtime** | node22 (no `engines` pin upstream; lowest node with no FreeBSD traps — no Temporal, no native addons) |
+| **Runtime** | node24 (no `engines` pin upstream; matches upstream `node:lts-alpine` — no Temporal, no native addons) |
 | **Database** | none (stateless proxy, no persistence, no volumes) |
-| **Base** | `ghcr.io/daemonless/base:15` (service, s6) |
+| **Base** | `ghcr.io/daemonless/base-exec:15.1` |
 
 ## FreeBSD-specific changes (and WHY)
 
-- Two-stage build: node22 + git-lite + npm in the builder only; runtime installs
-  just `node22` — nothing to compile, all 8 runtime deps are pure JS.
+- Two-stage build: node24 + git-lite + npm in the builder only; runtime installs
+  just `node24` — nothing to compile, all 8 runtime deps are pure JS.
 - The npm project root is `app/`, not the repo root (upstream monorepo layout).
 - `npm ci --omit=dev` after compiling drops typescript/tsx/vitest from the
   shipped `node_modules`.
