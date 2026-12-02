@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-01T00:48:50Z",
+  "generated": "2026-12-02T11:01:10Z",
   "image": "immich-public-proxy",
   "tags": {
     "latest": {
       "app_version": "4.2.0",
       "arch": "amd64",
-      "generated": "2026-12-01T00:48:18Z",
+      "generated": "2026-12-02T11:00:23Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -284,6 +284,21 @@
           },
           {
             "licenses": [
+              "BSD3CLAUSE"
+            ],
+            "name": "googletest",
+            "version": "1.16.0"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE",
+              "CC0-1.0"
+            ],
+            "name": "hdr_histogram",
+            "version": "0.11.10"
+          },
+          {
+            "licenses": [
               "ICU"
             ],
             "name": "icu",
@@ -358,8 +373,15 @@
             "licenses": [
               "MIT"
             ],
-            "name": "node22",
-            "version": "22.23.4"
+            "name": "nbytes",
+            "version": "0.1.4"
+          },
+          {
+            "licenses": [
+              "MIT"
+            ],
+            "name": "node24",
+            "version": "24.22.1"
           },
           {
             "licenses": [
@@ -406,8 +428,8 @@
           },
           {
             "licenses": [
-              "GPLv2",
-              "BSD3CLAUSE"
+              "BSD3CLAUSE",
+              "GPLv2"
             ],
             "name": "zstd",
             "version": "1.5.7_2"
@@ -1170,7 +1192,7 @@
       "source": "upstream",
       "summary": {
         "dotnet": 0,
-        "freebsd": 57,
+        "freebsd": 60,
         "go": 0,
         "java": 0,
         "node": 149,
@@ -1178,7 +1200,7 @@
         "python": 0,
         "ruby": 0,
         "rust": 0,
-        "total": 206
+        "total": 209
       }
     }
   }
